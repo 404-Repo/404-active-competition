@@ -5466,10 +5466,10 @@
       "consumed_credits": "4543386"
     },
     "e590099c3d4e2e78601ee6ef57be6efbca463cd6f82f278f44373dc22835312c": {
-      "status": "pending",
-      "attempts": 1,
-      "retryable": true,
-      "reason": "Vibe coding is evil",
+      "status": "failed",
+      "attempts": 2,
+      "retryable": false,
+      "reason": "GitHub returned 404 Not Found for submitted source fire0205/smew-holm-garth@bb3b01594a2078beb6a384da7d4a8c68da88675a",
       "charges": {
         "ea65c97f7a91843790c7d8edf4f9492cb03f05ad23e153158c7d8b43a141f919": "3060",
         "d96274c8e80ec9d30bbb4ce36dfcc2f019b71ebc0a26126e824469e9cd7c8900": "137634",
