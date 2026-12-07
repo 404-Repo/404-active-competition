@@ -97,6 +97,10 @@ jobs:
           path: ${{ matrix.repo }}
           token: ${{ github.token }}
           persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
       - name: Archive and upload to R2
         env:
           MINER_HOTKEY: ${{ matrix.repo }}
@@ -117,13 +121,9 @@ jobs:
           SOURCE_KEY="sources/v2/rounds/$ROUND_NUMBER/$MINER_HOTKEY/$REPOSITORY/$COMMIT_SHA/source.zip"
           MANIFEST_KEY="${SOURCE_KEY%source.zip}manifest.json"
           test "$(git -C "$MINER_HOTKEY" rev-parse HEAD)" = "$COMMIT_SHA"
-          git -C "$MINER_HOTKEY" ls-tree -r "$COMMIT_SHA" | awk '$1 != "100644" && $1 != "100755" { exit 1 }'
-          # Override archive attributes so committed support files are not omitted or substituted.
-          mkdir -p "$MINER_HOTKEY/.git/info"
-          printf '* -export-ignore -export-subst\n' > "$MINER_HOTKEY/.git/info/attributes"
-          git -C "$MINER_HOTKEY" archive --format=zip "$COMMIT_SHA" > source.zip
+          python3 .github/scripts/create_source_archive.py "$MINER_HOTKEY" "$COMMIT_SHA" source.zip
           SOURCE_SHA256=$(sha256sum source.zip | cut -d ' ' -f1)
-          GIT_TREE=$(git -C "$MINER_HOTKEY" rev-parse 'HEAD^{tree}')
+          GIT_TREE=$(git -C "$MINER_HOTKEY" rev-parse "$COMMIT_SHA^{tree}")
           jq -n --argjson round_number "$ROUND_NUMBER" --arg round "$ROUND_NAME" \
             --arg hotkey "$MINER_HOTKEY" --arg repo "$REPOSITORY" --arg commit "$COMMIT_SHA" \
             --arg git_tree "$GIT_TREE" --arg key "$SOURCE_KEY" --arg sha256 "$SOURCE_SHA256" \
