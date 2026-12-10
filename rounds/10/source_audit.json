@@ -1,0 +1,7 @@
+[
+  {
+    "hotkey": "5DhXG1RWwfSVYh7snvXhGJERLc6YwQnFhSrgKCXgukjH1vL4",
+    "verdict": "failed",
+    "reason": "All 125 published JavaScript outputs contain an obfuscated bootstrap that attempts renderer-host command execution. Same-prompt comparisons confirmed that 93 outputs reuse code from 23 other round entries."
+  }
+]
