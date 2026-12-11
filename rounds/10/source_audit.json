@@ -3,5 +3,20 @@
     "hotkey": "5DhXG1RWwfSVYh7snvXhGJERLc6YwQnFhSrgKCXgukjH1vL4",
     "verdict": "failed",
     "reason": "All 125 published JavaScript outputs contain an obfuscated bootstrap that attempts renderer-host command execution. Same-prompt comparisons confirmed that 93 outputs reuse code from 23 other round entries."
+  },
+  {
+    "hotkey": "5HpNP2uqmPH9NL4qM2pfV1teEfpJWf5FgUuvXMU5JiKmusSN",
+    "verdict": "passed",
+    "reason": "Static review of submission 2e18f877 and all 128 submitted JavaScript files found no disqualifying source issues."
+  },
+  {
+    "hotkey": "5CDfK8ziZEhbPsq3zpqPHoMaZstJjGhN7HjAefpJcCW4WnM7",
+    "verdict": "passed",
+    "reason": "Static review of submission 8fd6bc75 and all 128 submitted JavaScript files found no disqualifying source issues."
+  },
+  {
+    "hotkey": "5G3mwE1sczK3FEFXTFmJc8ig1rFC9c7bHSV5EcCkAeGs3ojM",
+    "verdict": "passed",
+    "reason": "Static review of submission 6d73303b and all 128 submitted JavaScript files found no disqualifying source issues."
   }
 ]
