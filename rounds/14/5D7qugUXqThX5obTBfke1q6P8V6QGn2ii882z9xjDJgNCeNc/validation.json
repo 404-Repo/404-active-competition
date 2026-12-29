@@ -1,0 +1,15 @@
+{
+  "ref": "1f0312b64e38f89e021971d7ffea544d3827bade",
+  "source_mode": "archive",
+  "prompts": {
+    "81d812444738c606f06d635a72a95476ca178a99a2117e07b3d6a1534ca30949": {
+      "status": "pending",
+      "attempts": 1,
+      "retryable": false,
+      "reason": "HTTPStatusError: Client error '404 Not Found' for url 'https://archive.subnet404.xyz/sources/v2/rounds/14/5D7qugUXqThX5obTBfke1q6P8V6QGn2ii882z9xjDJgNCeNc/TuttiGenerator/solid-mango/e9c0129dd905918a2bd792de0176b908ebbe4e4c/manifest.json'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+      "charges": {},
+      "consumed_calls": 0,
+      "consumed_credits": "0"
+    }
+  }
+}
